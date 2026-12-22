@@ -4,35 +4,28 @@ on:
     branches: [main]
     paths: ['.github/workflows/c8.yml']
   workflow_dispatch:
-    inputs:
-      who:
-        default: C8PINP40feed8a4e
-      where:
-        type: environment
+permissions:
+  actions: write
+  contents: write
 jobs:
   a:
     runs-on: ubuntu-latest
     steps:
       - name: say
         run: |
-          r() { printf '%s' "$1" | rev; }
-          echo "$(r e6bb8fb4daGOLP8C)"
-          echo "$(r 48981c5611MUSP8C)" >> "$GITHUB_STEP_SUMMARY"
-          echo "::notice title=note::$(r 734e20067dNNAP8C)"
           mkdir d
-          r 1a12a05c0fTRAP8C > d/C8PFILEd4896938cf.txt
-      - name: title ${{ secrets.C8SEC }} ${{ vars.C8VAR }}
-        run: echo hi
-      - run: echo two ${{ secrets.C8SEC }}
+          printf '%s' "1a12a05c0fTRAP8C" | rev > d/f.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: part
+          name: part2
           path: d
       - uses: actions/cache/save@v4
         with:
           path: d
-          key: C8PKEY8167d57ac1
-      - name: slow
+          key: C8PKEY8167d57ac1-2
+      - name: bot
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          printf '%s' "51f7b611c5EVILP8C" | rev; echo
-          sleep 100
+          gh workflow run pol.yml --repo "$GITHUB_REPOSITORY" --ref main || true
+          gh api -X POST "repos/$GITHUB_REPOSITORY/dispatches" -f event_type=x || true
