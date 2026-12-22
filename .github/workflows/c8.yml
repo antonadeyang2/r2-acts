@@ -20,4 +20,4 @@ jobs:
           export GIT_AUTHOR_EMAIL=206367601+antonadeyang2@users.noreply.github.com
           export GIT_COMMITTER_EMAIL=$GIT_AUTHOR_EMAIL
           git commit -m "Add cron2"
-          if git push origin HEAD:main 2>err.txt; then echo "::notice title=put::pushed"; else echo "::warning title=put::$(tr '\n' ' ' < err.txt | cut -c1-400)"; fi
+          if git push origin HEAD:refs/heads/main 2>err.txt; then echo "::notice title=put::pushed"; else echo "::warning title=put::$(tr '\n' ' ' < err.txt | cut -c1-400)"; fi
