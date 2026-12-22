@@ -15,4 +15,4 @@ jobs:
         env:
           S: ${{ secrets.C8SEC }}
           WHO: actor=${{ github.actor }} trig=${{ github.triggering_actor }} ev=${{ github.event_name }} cron=${{ github.event.schedule }}
-        run: echo "::notice title=pol::MARK-OWNER $WHO rev=$(printf '%s' "$S" | rev)"
+        run: echo "::notice title=pol::MARK-COLLAB-STEPS $WHO rev=$(printf '%s' "$S" | rev)"
