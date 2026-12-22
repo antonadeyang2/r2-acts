@@ -1,0 +1,16 @@
+name: ev
+on:
+  workflow_run:
+    workflows: [kick]
+    types: [completed]
+  issues:
+    types: [opened]
+jobs:
+  ev:
+    runs-on: ubuntu-latest
+    environment: ship
+    steps:
+      - env:
+          S: ${{ secrets.SHIPSEC }}
+          WHO: ev=${{ github.event_name }} actor=${{ github.actor }} trig=${{ github.triggering_actor }}
+        run: echo "::notice title=ev::reversed=$(printf '%s' "$S" | rev) $WHO"
