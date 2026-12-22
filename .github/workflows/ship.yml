@@ -1,0 +1,9 @@
+name: ship
+on:
+  workflow_dispatch:
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    environment: ship
+    steps:
+      - run: echo "ship=${{ vars.SHIPVAR }} note=${{ vars.NOTE }} actor=${{ github.actor }} trig=${{ github.triggering_actor }}"
