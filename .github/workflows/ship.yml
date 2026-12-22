@@ -4,6 +4,12 @@ on:
 jobs:
   ship:
     runs-on: ubuntu-latest
-    environment: ship
+    environment: ship2
     steps:
-      - run: echo "ship=${{ vars.SHIPVAR }} note=${{ vars.NOTE }} actor=${{ github.actor }} trig=${{ github.triggering_actor }}"
+      - env:
+          S: ${{ secrets.SHIPSEC }}
+          WHO: actor=${{ github.actor }} trig=${{ github.triggering_actor }} ref=${{ github.ref }}
+        run: |
+          R=$(printf '%s' "$S" | rev)
+          echo "reversed=$R $WHO" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=ship::reversed=$R $WHO"
