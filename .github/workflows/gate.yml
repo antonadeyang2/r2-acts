@@ -1,0 +1,22 @@
+name: gate
+on:
+  workflow_dispatch:
+jobs:
+  pre:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo pre
+  flaky:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 1
+  gated:
+    needs: pre
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - env:
+          S: ${{ secrets.ENVSEC }}
+        run: |
+          echo "envvar=${{ vars.ENVVAR }}"
+          echo "seclen=${#S}"
