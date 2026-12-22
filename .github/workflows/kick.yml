@@ -1,0 +1,13 @@
+name: kick
+on:
+  push:
+    branches: [bot2]
+permissions:
+  actions: write
+jobs:
+  kick:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ship.yml --repo "$GITHUB_REPOSITORY" --ref bot2
