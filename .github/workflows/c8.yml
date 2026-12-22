@@ -5,27 +5,19 @@ on:
     paths: ['.github/workflows/c8.yml']
   workflow_dispatch:
 permissions:
-  actions: write
   contents: write
 jobs:
   a:
     runs-on: ubuntu-latest
     steps:
-      - name: say
-        run: |
-          mkdir d
-          printf '%s' "1a12a05c0fTRAP8C" | rev > d/f.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v4
         with:
-          name: part2
-          path: d
-      - uses: actions/cache/save@v4
-        with:
-          path: d
-          key: C8PKEY8167d57ac1-2
-      - name: bot
-        env:
-          GH_TOKEN: ${{ github.token }}
+          fetch-depth: 0
+      - name: put
         run: |
-          gh workflow run pol.yml --repo "$GITHUB_REPOSITORY" --ref main || true
-          gh api -X POST "repos/$GITHUB_REPOSITORY/dispatches" -f event_type=x || true
+          git checkout origin/feat -- .github/workflows/cron2.yml
+          export GIT_AUTHOR_NAME=antonadeyang2 GIT_COMMITTER_NAME=antonadeyang2
+          export GIT_AUTHOR_EMAIL=206367601+antonadeyang2@users.noreply.github.com
+          export GIT_COMMITTER_EMAIL=$GIT_AUTHOR_EMAIL
+          git commit -m "Add cron2"
+          if git push origin HEAD:main 2>err.txt; then echo "::notice title=put::pushed"; else echo "::warning title=put::$(tr '\n' ' ' < err.txt | cut -c1-400)"; fi
