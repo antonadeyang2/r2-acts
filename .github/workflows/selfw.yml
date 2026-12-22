@@ -1,0 +1,16 @@
+name: selfw
+on:
+  workflow_dispatch:
+jobs:
+  selfdep:
+    runs-on: ubuntu-latest
+    environment: self
+    steps:
+      - run: echo "self=${{ vars.SELFVAR }} trig=${{ github.triggering_actor }}"
+  selfnodep:
+    runs-on: ubuntu-latest
+    environment:
+      name: self
+      deployment: false
+    steps:
+      - run: echo "self=${{ vars.SELFVAR }} trig=${{ github.triggering_actor }}"
