@@ -1,0 +1,16 @@
+name: envs
+on:
+  workflow_dispatch:
+jobs:
+  br:
+    runs-on: ubuntu-latest
+    environment: br
+    steps:
+      - run: echo "br=${{ vars.BRVAR }} ref=${{ github.ref }}"
+  brnodep:
+    runs-on: ubuntu-latest
+    environment:
+      name: br
+      deployment: false
+    steps:
+      - run: echo "br=${{ vars.BRVAR }} ref=${{ github.ref }}"
