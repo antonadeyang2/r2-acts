@@ -1,0 +1,9 @@
+name: call
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/call.yml']
+jobs:
+  viacall:
+    uses: ./.github/workflows/pol.yml
+    secrets: inherit
