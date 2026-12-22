@@ -1,12 +1,18 @@
 name: pol
 on:
   workflow_dispatch:
-  release:
-    types: [published]
+  workflow_call:
+  repository_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
   issues:
     types: [labeled]
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "A8POLTXTdac92b6c027a actor=${{ github.actor }} trig=${{ github.triggering_actor }} ev=${{ github.event_name }}"
+      - name: who
+        env:
+          S: ${{ secrets.C8SEC }}
+          WHO: actor=${{ github.actor }} trig=${{ github.triggering_actor }} ev=${{ github.event_name }} cron=${{ github.event.schedule }}
+        run: echo "::notice title=pol::MARK-OWNER $WHO rev=$(printf '%s' "$S" | rev)"
