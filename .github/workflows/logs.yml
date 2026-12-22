@@ -1,0 +1,16 @@
+name: logs
+on:
+  workflow_dispatch:
+jobs:
+  say:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "A8LOG4a1f79469b20"
+          echo "A8SUMd563bcfe541e" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=note::A8ANN78de1e7d1bfd"
+          echo "A8ARTf77a6221af02" > a.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: art
+          path: a.txt
